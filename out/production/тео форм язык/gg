@@ -1,0 +1,61 @@
+в 50 строке в  spis_oper закоментили if (tmp.token == TokenType.HASH) index++;
+в 267 в clych добавили if (output.get(index).token == TokenType.HASH) index++;
+в 430 в n_ysl добавили if (output.get(index).token == TokenType.HASH) index++;
+
+
+    public int p_X() {
+        Token tmp = output.get(index);
+        if (tmp.token != TokenType.HASH) return 35;
+        index++;
+        tmp = output.get(index);
+        if(tmp.token == TokenType.CASE || tmp.token == TokenType.DEFAULT || tmp.token == TokenType.RBRACE
+                || tmp.token == TokenType.EOF
+//                    || tmp.token == TokenType.HASH
+        )  return -1;
+
+        else{
+            int kod = oper();
+            if (kod >= 0) return kod;
+            return p_X();
+        }
+    }
+
+в 177 index++
+в 133  if (output.get(index).token == TokenType.HASH) index++;
+
+
+в default может 1 строка только возможно ее можно не относить к оператору и проверять
+отдельно.
+
+
+
+Вариант 2 — оставить p_X() строгим, но в n_ysl()/clych() не вызывать spis_oper()
+в конце блока. То есть spis_oper() внутри case/default должен обрабатывать завершение блока сам.
+ Это ближе к грамматике, но требует правки spis_oper()
+ или добавления отдельного правила для «списка операторов внутри блока».
+
+
+
+ ublic int p_X() {
+     Token tmp = output.get(index);
+     if (tmp.token != TokenType.HASH) {
+         // ε, если стоим на терминаторе блока
+         if (tmp.token == TokenType.RBRACE || tmp.token == TokenType.DEFAULT
+                 || tmp.token == TokenType.CASE || tmp.token == TokenType.EOF)
+             return -1;
+         System.out.printf(String.valueOf(index) + tmp.token);
+         return 35;
+     }
+     Token next = output.get(index + 1);
+     if (next.token == CASE || next.token == DEFAULT
+             || next.token == RBRACE || next.token == EOF)
+         return -1;
+     index++;
+     int kod = oper();
+     if (kod >= 0) return kod;
+     return p_X();
+ }
+
+
+
+на 193 //        if (tmp.token != TokenType.HASH) return 35;

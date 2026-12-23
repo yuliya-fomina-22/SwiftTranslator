@@ -1,0 +1,6 @@
+var a: Int
+switch a {
+case 1:num = 5
+case 5:num = 5
+default: n = 7
+}

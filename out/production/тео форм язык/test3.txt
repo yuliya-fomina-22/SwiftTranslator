@@ -1,0 +1,12 @@
+var a: Int = 1
+var num: Int = 5
+switch a {
+case 1: num = 5
+}
+var a: Int = 1
+var num: Int = 5
+switch a {
+case 3...6: num = 5
+case 1..<2: num = 5
+}
+

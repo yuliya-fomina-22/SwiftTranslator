@@ -1,0 +1,2 @@
+bipush 20
+istore 0

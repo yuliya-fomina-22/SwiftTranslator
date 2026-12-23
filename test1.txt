@@ -1,0 +1,6 @@
+var num : Int
+let a: Int = 5
+switch a {
+case 10 : num = (5+7) * 5 - 7
+default: num = 8 + ((8-9) * 5)
+}
